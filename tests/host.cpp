@@ -72,7 +72,7 @@ int main() {
     assert(frame()==300 && scans==0);
     online=false;
     mission=true;
-    assert(frame()==300 && scans==0);
+    assert(frame()==0 && scans==0);
     mission=false;
     flag=54;
     frame();

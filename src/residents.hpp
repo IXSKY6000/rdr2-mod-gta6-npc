@@ -6,6 +6,7 @@ enum class Zone { Other, Leg, Arm, Torso };
 constexpr Zone zone(int bone) {
     switch (bone) {
     // SKEL IDs, not model-dependent skeleton indices.
+    case 6400: case 4186:   // knee fronts
     case 65478: case 6884:   // thighs
     case 55120: case 43312:  // calves
     case 45454: case 33646:  // feet
@@ -22,10 +23,15 @@ constexpr Zone zone(int bone) {
 }
 struct Resident {
     Ms down=0, hurt=0, painWait=0, talkWait=0;
+    Ms confirmFall=0, externalWait=0, hitWait=0;
     bool wasWrithing=false;
+    int health=0;
+    bool hasHealth=false;
     unsigned cries=0;
     void tick(Ms elapsed) {
         down=decay(down,elapsed);
+        externalWait=decay(externalWait,elapsed);
+        hitWait=decay(hitWait,elapsed);
         hurt=decay(hurt,elapsed);
         painWait=decay(painWait,elapsed);
         talkWait=decay(talkWait,elapsed);

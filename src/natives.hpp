@@ -200,3 +200,27 @@ inline bool fall(int p,int duration) {
     return int(*invoke(0xAE99FB955581844A,p,duration,duration,0,0,1,0));
 }
 }
+
+namespace rdr {
+inline bool human(int p) { return int(*invoke(0xB980061DA992779D,p)); }
+inline bool childPed(int p) { return int(*invoke(0x137772000DAF42C5,p)); }
+inline int pedGroup(int p) { return int(*invoke(0xF162E133B4E7A675,p)); }
+inline int health(int p) { return int(*invoke(0x82368787EA73C0F7,p)); }
+inline bool damagedBy(int p,int hero) {
+    int attacker=int(*invoke(0xAF72EC7E1B54539B,p));
+    if (attacker) return attacker==hero;
+    return int(*invoke(0x7B6E7BEC1143AC86,p,hero,1,1));
+}
+inline int aiEvents() { return int(*invoke(0x5CE8DE5909565748,0)); }
+inline int gunVictim(int index,int hero) {
+    if (int(*invoke(0xA85E614430EFF816,0,index))!=0x18010D37) return 0;
+    // EVENT_ENTITY_DAMAGED. The first slots are victim, attacker and weapon.
+    Word event[9]{};
+    if (!int(*invoke(0x57EC5FA4D4D6AFCA,0,index,event,9))) return 0;
+    int victim=int(event[0]);
+    if (int(event[1])!=hero || !victim || victim==hero ||
+        !int(*invoke(0x705BE297EEBDB95D,int(event[2]))) ||
+        !DOES_ENTITY_EXIST(victim) || !int(*invoke(0xCF8176912DDA4EA5,victim))) return 0;
+    return victim;
+}
+}

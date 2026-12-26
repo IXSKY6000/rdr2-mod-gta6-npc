@@ -17,6 +17,11 @@ Word* nativeCall();
 using namespace rdr;
 
 struct Simulation {
+    bool event=false, gun=true, human=true, refused=false, ignoresFall=false;
+    bool grouped=false, sitting=false, mission=false, online=false;
+    int hp=200, attacker=1;
+    unsigned model=0x838F50CE, titles=0, rectangles=0, rows=0;
+    float previousY=0;
     int bone=0, signal=0, speaker=0, listener=0;
     bool shot=false, writhe=false, dying=false, dead=false, speaking=false;
     bool pair=false, blocked=false, reject=false;
@@ -33,6 +38,39 @@ int worldGetAllPeds(int* p,int) {
 Word* nativeCall() {
     result[0]=0;
     switch(hash) {
+    case 0x10FAB35428CCC9D7: result[0]=sim.online; break;
+    case 0xB15CD1CF58771DE1: result[0]=sim.mission; break;
+    case 0xB980061DA992779D: result[0]=sim.human; break;
+    case 0x84D0BF2B21862059: result[0]=sim.sitting; break;
+    case 0x5891CAC5D4ACFF74: result[0]=sim.grouped && args[0]!=1; break;
+    case 0x5CE8DE5909565748: result[0]=sim.event; break;
+    case 0xA85E614430EFF816: result[0]=0x18010D37; break;
+    case 0x57EC5FA4D4D6AFCA: {
+        assert(n==4 && !args[0] && !args[1] && args[3]==9);
+        auto data=reinterpret_cast<Word*>(args[2]);
+        data[0]=2; data[1]=sim.attacker; data[2]=0x1234;
+        result[0]=1; break;
+    }
+    case 0x705BE297EEBDB95D: result[0]=sim.gun; break;
+    case 0xCF8176912DDA4EA5: result[0]=1; break;
+    case 0x82368787EA73C0F7: result[0]=sim.hp; break;
+    case 0xAF72EC7E1B54539B: result[0]=sim.attacker; break;
+    case 0x405224591DF02025:
+        assert(n==10 && asFloat(args[0])<0.25f && asFloat(args[1])<0.25f);
+        ++sim.rectangles;
+        sim.previousY=0; break;
+    case 0xFA925AC00EB830B9:
+        assert(n==3 && args[0]==10 && !std::strcmp(reinterpret_cast<const char*>(args[1]),"LITERAL_STRING"));
+        result[0]=args[2]; break;
+    case 0x16794E044C9EFB58: {
+        assert(n==3 && asFloat(args[1])<.1f && asFloat(args[2])<.30f);
+        assert(sim.previousY<asFloat(args[2]));
+        sim.previousY=asFloat(args[2]);
+        auto label=reinterpret_cast<const char*>(args[0]);
+        if (std::strstr(label,"Orange")) ++sim.titles;
+        ++sim.rows;
+        break;
+    }
     case 0x4F67E8ECA7D3F667: result[0]=sim.time; break;
     case 0x34616828CD07F1A1: result[0]=sim.shot; break;
     case 0x096275889B8E0EE0:
@@ -43,11 +81,12 @@ Word* nativeCall() {
     case 0x01FEE67DB37F59B2:
     case 0x128F79EDCECE4FD5: result[0]=1; break;
     case 0xFCDFF7B72D23A1AC: result[0]=!sim.blocked; break;
-    case 0xDA76A9F39210D365: result[0]=0x838F50CE; break;
+    case 0xDA76A9F39210D365: result[0]=sim.model; break;
     case 0xA86D5F069399F44D:
         result[0]=pack(args[0]==1 ? 0.f : float(args[0])+2.f);
         result[1]=result[2]=0; break;
     case 0x947E43F544B6AB34: result[0]=args[2]==unsigned(sim.signal); break;
+    case 0x47E4E977581C5B55: result[0]=sim.falls>0 && !sim.ignoresFall && sim.time<15200; break;
     case 0xDEB6D52126E7D640: result[0]=sim.writhe; break;
     case 0x3317DEDB88C95038: result[0]=sim.dying; break;
     case 0x7D5B1F88E7504BBA: result[0]=args[0]==2 && sim.dead; break;
@@ -59,7 +98,7 @@ Word* nativeCall() {
         assert(n==7 && args[0]==2 && args[1]==15000 && args[2]==15000);
         assert(args[3]==0 && args[4]==0 && args[5]==1 && args[6]==0);
         ++sim.falls;
-        result[0]=1; break;
+        result[0]=!sim.refused; break;
     case 0x22B0D0E37CCB840D: ++sim.escapes; break;
     case 0x729072355FA39EC9: result[0]=sim.speaking && args[0]==2; break;
     case 0xBC9AE166038A5CEC:
@@ -165,5 +204,72 @@ int main() {
     sim.pair=true;
     step(50);
     assert(!sim.speeches);
+    start();
+    step();
+    assert(sim.titles==1 && sim.rectangles==2 && sim.rows==2);
+    sim.time+=16; frame();
+    assert(sim.titles==2 && sim.rows==4); // HUD runs between pool scans.
+    settings.showHUD=false;
+    step();
+    assert(sim.titles==2 && sim.rectangles==4);
+    start();
+    sim.online=true;
+    step();
+    assert(!sim.rows && !sim.rectangles);
+    sim.online=false; sim.mission=true;
+    step();
+    assert(sim.titles==1 && sim.rows==2);
+    start();
+    step();
+    sim.model=0x4321; // An adult human outside the old model list.
+    sim.event=true; sim.bone=43312; sim.time+=16;
+    frame();
+    sim.event=false; sim.bone=0; step();
+    assert(sim.falls==1 && std::strstr(hud.impact,"jambe droite"));
+    assert(std::strstr(hud.outcome,"demandée"));
+    step();
+    assert(std::strstr(hud.outcome,"détectée"));
+    start();
+    sim.event=true; sim.attacker=3; sim.bone=6884;
+    step();
+    assert(!sim.falls && !hud.impact);
+    sim.attacker=1; sim.gun=false;
+    step();
+    assert(!sim.falls && !hud.impact);
+    start();
+    step();
+    sim.shot=true; sim.bone=55120; sim.hp=160;
+    step();
+    assert(sim.falls==1 && std::strstr(hud.impact,"jambe gauche"));
+    start();
+    step();
+    sim.shot=true; sim.bone=55120; sim.hp=140; sim.attacker=3;
+    step();
+    assert(!sim.falls && hud.target==0);
+    sim.shot=false; step(5);
+    assert(std::strstr(hud.outcome,"Aucun impact"));
+    start();
+    sim.event=true; sim.signal=4; sim.bone=6884; sim.refused=true;
+    step();
+    assert(sim.falls==1 && std::strstr(hud.outcome,"refusée"));
+    start();
+    sim.bone=6884; sim.signal=4; sim.ignoresFall=true;
+    step(8);
+    assert(sim.falls==1 && std::strstr(hud.outcome,"non confirmée"));
+    start();
+    settings.externalDamage=true; settings.pdoLoaded=true;
+    sim.signal=4; sim.bone=6884;
+    step(20);
+    assert(!sim.falls && !sim.escapes && !sim.painCount);
+    assert(std::strstr(hud.status,"PDO") && std::strstr(hud.outcome,"externe"));
+    start();
+    sim.signal=4;
+    step();
+    assert(std::strstr(hud.impact,"zone inconnue") && !sim.falls);
+    start();
+    sim.pair=sim.sitting=sim.grouped=true;
+    step(16);
+    assert(sim.speeches==1);
+    std::puts("HUD and damage checks passed: frame timing, direct events, health fallback, denied or unconfirmed falls, PDO, grouped chat");
     std::puts("Wounds and voices passed: impact zones, cooldowns, native writhe, death, fallback, dialogue turns and interruptions");
 }

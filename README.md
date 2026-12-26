@@ -1,72 +1,80 @@
-# Frontier Reactions 0.2 — RDR2 PC
+# Frontier Reactions — Orange 0.3
 
-Plugin ASI expérimental pour le **mode Histoire hors ligne sur Windows x64**. Il ajoute des réactions aux passants de 55 modèles de ville et de travailleurs. [Recherche et choix de conception](docs/recherche.md).
+[Télécharger le ZIP pour RDR2 sur PC](https://github.com/IXSKY6000/rdr2-mod-gta6-npc/raw/refs/heads/main/downloads/FrontierReactions-Orange-0.3.zip)
 
-[Télécharger Frontier Reactions 0.2 pour Windows x64](https://github.com/IXSKY6000/rdr2-mod-gta6-npc/raw/refs/heads/main/downloads/FrontierReactions-0.2.zip)
+Plugin ASI expérimental pour le **mode Histoire hors ligne, Windows x64**. Orange affiche ce que le mod détecte et demande au jeu. Les PNJ peuvent se parler, réagir à tes gestes et manifester leur douleur avec les voix de RDR2.
 
-## Nouveautés de la 0.2
+## Mise à jour depuis la 0.2
 
-* **Jambe ou pied.** Quand le moteur signale un tir du joueur et identifie un os de la jambe, le mod demande une chute physique de 15 secondes sur un survivant éligible. La récupération reste possible. Si RDR2 a déjà lancé une animation de souffrance au sol, le mod la préserve.
-* **Bras et torse.** Un survivant mobile peut tenter de fuir. Les réactions vocales sont possibles pendant 4,5 secondes pour le bras, 10 secondes pour le torse et 6,5 secondes pour une zone non reconnue. Le mod ne modifie ni les points de vie ni la durée de survie. Des tirs rapprochés peuvent être regroupés par le moteur.
-* **Blessés au sol.** Le mod peut demander un gémissement, un cri ou un appel à l’aide, y compris pendant une agonie détectée par le jeu. Les demandes sont espacées de 3,4 à 5,2 secondes par personnage. Les voix disponibles varient selon les PNJ.
-* **Réactions vocales.** Un passant peut commenter une bousculade, une insulte, une filature ou une menace. Seules les banques vocales déjà présentes dans le jeu sont utilisées.
-* **Échanges entre passants.** Deux habitants disponibles à moins de 4 m l’un de l’autre et à moins de 15 m du joueur peuvent se saluer ou échanger une question et une réponse. Le second attend que le premier ait terminé. Le mod annule la réponse si le duo se sépare ou si un danger est détecté. Le choix de clips génériques peut parfois donner une réponse décalée.
+Ferme le jeu. Sauvegarde tes réglages personnalisés, puis remplace **FrontierReactions.asi** et **FrontierReactions.ini** à côté de **RDR2.exe**. Garde ton chargeur ASI et ton Script Hook fonctionnels. Les réglages de la 0.2 conserveraient notamment l’ancien délai entre les conversations.
 
-## Installation
+## Première installation
 
-Pour mettre à jour la version 0.1, ferme le jeu, conserve une copie de ton INI personnalisé, puis remplace les fichiers ASI et INI par ceux de la version 0.2.
+1. Ferme RDR2. Conserve une sauvegarde manuelle séparée pour tes essais.
+2. Télécharge [Script Hook RDR2 d’Alexander Blade](https://www.dev-c.com/rdr2/scripthookrdr2/) compatible avec ta version du jeu. Copie `ScriptHookRDR2.dll` à côté de `RDR2.exe`.
+3. Il faut **un seul chargeur ASI**. Sur une installation vierge, utilise `dinput8.dll` du dossier `bin` du paquet si fourni. Si un chargeur est déjà installé, par exemple `version.dll` ou `dinput8.dll`, garde celui qui fonctionne. N’installe pas deux hooks en parallèle.
+4. Extrais les deux fichiers ASI et INI indiqués plus haut dans le dossier du jeu. Ne change pas leurs noms. Aucun trainer, .NET ou Lenny’s Mod Loader n’est requis par Frontier Reactions.
+5. Lance le mode Histoire et rejoins Valentine ou Saint Denis en exploration libre.
 
-1. Ferme RDR2. Fais une sauvegarde manuelle séparée avant tes essais et conserve une copie de tes fichiers de mods actuels.
-2. Télécharge [Script Hook RDR2 d’Alexander Blade](https://www.dev-c.com/rdr2/scripthookrdr2/) dans une version compatible avec ton exécutable. Vérifie la liste de versions prises en charge sur le site. Si ta version est absente, attends une mise à jour.
-3. Copie `ScriptHookRDR2.dll` à côté de `RDR2.exe`. Il faut aussi **un seul chargeur ASI**. Sur une installation vierge, utilise `dinput8.dll` du dossier `bin` du paquet si fourni. Si un chargeur est déjà installé, par exemple `version.dll` ou `dinput8.dll`, garde celui qui fonctionne et ne les cumule pas. Aucun trainer requis.
-4. Copie seulement `FrontierReactions.asi` et `FrontierReactions.ini` de notre ZIP dans ce même dossier. Laisse les noms inchangés. Le ZIP ne contient aucune DLL de tiers.
-5. Lance le mode Histoire et rejoins Valentine ou Saint Denis en exploration libre. Le mod fonctionne automatiquement. Les commandes pour saluer, provoquer et désamorcer restent celles du jeu.
+**Avant Red Dead Online**, restaure une installation sans mod, sans hook et sans chargeur. Les contrôles de session du script ne déchargent pas les DLL. Pour désinstaller uniquement Frontier Reactions, jeu fermé, retire ses fichiers ASI, INI et LOG.
 
-La cible est l’interface native de Blade. Le plugin n’utilise ni .NET, ni Lenny’s Mod Loader. La compatibilité avec un autre fournisseur comme ScriptHookRDR2 V2 et la stabilité relative des deux distributions restent à vérifier. N’installe pas deux hooks en parallèle.
+## Lire le panneau
 
-**Avant Red Dead Online**, restaure une installation sans mod, sans hook et sans chargeur. Les contrôles de session du script ne déchargent pas les DLL. Pour désinstaller uniquement ce mod, jeu fermé, retire ses fichiers ASI, INI et éventuellement LOG.
+En haut à gauche, tu dois voir **Frontier Reactions / Orange 0.3**, l’état du mod et le nombre de PNJ suivis dans un rayon de 50 m. Le panneau peut indiquer une pause en mission. Il disparaît dans les menus, pendant les transitions, en caméra cinématique ou quand le personnage n’est pas contrôlable.
 
-## Ce que tu peux essayer
-
-| Essai hors mission | Réaction demandée par le plugin |
+| Message possible | Ce que ça signifie |
 |---|---|
-| Saluer puis laisser de l’espace | Regard bref et baisse de la tension. Une désescalade reconnue par le moteur la remet à zéro. |
-| Insulter plusieurs fois, gêner le passage ou bousculer | Les incidents s’accumulent. Un passant peut s’éloigner après sa réplique. Un témoin d’insulte peut regarder le joueur. |
-| Marcher entre 1,5 et 7 m derrière le même piéton qui avance | Regard à mi-parcours puis éloignement après environ 4,5 à 7,5 s de filature continue. Tourner dans une autre rue ou s’arrêter réduit le compteur. |
-| Rester à moins de 1,2 m hors conversation | Regard puis prise de distance. |
-| Viser librement avec une arme à feu, sans déclencher un vol | Après environ 400 ms, certains lèvent les mains à moins de 12 m. D’autres fuient. Une visée maintenue peut déclencher une fuite après 3 s. |
-| Tirer à proximité | Les témoins proches peuvent fuir même sans voir le tireur. Plus loin, une vue dégagée permet un regard ou une fuite. Un tir frôlant signalé par le moteur est prioritaire. |
-| Toucher un passant hors jambe | Demande de fuite prolongée si le survivant peut encore se déplacer. Le script attend au maximum 2,4 s si le personnage est occupé, par exemple pendant une chute. Il laisse les blessures graves au jeu. |
+| Tir détecté | Le jeu signale que le joueur a tiré. |
+| Aucun impact confirmé sur un PNJ | Le mod n’a trouvé aucune cible touchée dans les données disponibles. |
+| Tir détecté dans la jambe gauche | Le tir est associé à ce passant et le jeu a fourni un os de la jambe gauche. |
+| PNJ touché, zone inconnue | La zone manque ou le mod ne reconnaît pas l’os. Aucune chute spécifique à la jambe n’est imposée. |
+| Chute demandée au jeu | La demande a été acceptée. Son effet reste à vérifier. |
+| Chute détectée par le jeu | Lors d’un contrôle suivant, le jeu a signalé un corps en chute physique ou une animation de souffrance au sol. La durée au sol peut varier. |
+| Chute refusée / non confirmée | La commande a échoué ou aucun changement d’état n’a été observé dans la seconde suivante. |
+| Deux passants discutent / Un passant répond | Le jeu a accepté une demande de réplique. Le volume et l’audibilité dépendent du moteur audio. |
 
-Les trois tempéraments sont attribués à partir de l’identifiant et du modèle du passant. Les compteurs sont en mémoire uniquement. Le script échantillonne les PNJ toutes les 200 ms dans un rayon de 50 m et observe les tirs du joueur à chaque image active. Il ne crée ni réplique, ni animation, ni crime. Le moteur peut refuser ou interrompre une tâche et conserve ses dialogues, sa gestion des témoins, sa physique et ses combats.
+Le dernier impact dispose de deux lignes réservées pendant 7 secondes. Trois autres lignes montrent les événements récents pendant environ 5 secondes. Plusieurs passants peuvent réagir au même tir.
 
-Le plugin se suspend notamment en session réseau détectée, en pause, en mission signalée ou si le contrôle du joueur est retiré. Il ignore les modèles hors liste, les entités de mission, les groupes détectés, les cavaliers, les occupants de véhicules et de nombreuses activités en cours. Ces filtres peuvent aussi écarter un passant ordinaire. Le jeu et les autres mods peuvent modifier ces états. Évite les autres mods de comportement pendant le premier essai.
+**Aucun panneau en exploration libre ?** Vérifie `ShowHUD=1`, puis regarde la date et la première ligne de `FrontierReactions.log` à côté de l’ASI. Le plugin essaie d’y écrire `Frontier Reactions Orange 0.3 loaded` à chaque démarrage, même avec `Debug=0`. Si le fichier est absent ou ancien, contrôle le chemin des fichiers, les droits d’écriture et le journal du chargeur ASI. Si le message est bien présent, le script a démarré. Essaie `Debug=1` puis relance le jeu pour suivre les événements sans dépendre de l’affichage.
 
-## Réglages et diagnostic
+## PNJ et conversations
+
+* Les interactions sociales couvrent 131 modèles de passants, contre 55 auparavant. Les PNJ assis ou en groupe peuvent aussi échanger quelques mots s’ils sont disponibles. Les membres du groupe du joueur restent exclus.
+* En exploration libre, deux passants à moins de 4,5 m l’un de l’autre, à moins de 20 m de toi et sans obstacle entre eux peuvent échanger deux ou trois répliques. Ils se regardent et attendent leur tour. Le choix dépend notamment de l’heure et de la pluie. Les répliques proviennent des banques du jeu et peuvent parfois mal s’enchaîner.
+* Une conversation peut commencer toutes les 6 secondes au minimum. Un même passant attend normalement 16 à 19 secondes avant d’en entamer une autre. Le mod suspend les discussions en cas de menace ou de tir. Si les participants s’éloignent, la réponse est annulée.
+* Saluer, insulter, bousculer ou désamorcer une dispute modifie la tension individuelle. Marcher derrière un piéton qui avance dans la même direction à 1,5–7 m peut déclencher un regard puis une prise de distance. Le délai dépend du tempérament. Une visée libre prolongée peut provoquer une reddition ou une fuite.
+
+## Blessures et compatibilité
+
+Orange observe les événements de dégâts et les tirs à chaque image active. Toutes les 200 ms, il vérifie les passants alentour, les interactions signalées par le moteur et, en secours, une baisse de santé après un tir récent attribuable au joueur. Les tirs rapprochés peuvent être regroupés. Si un autre mod efface les données d’impact, la zone peut rester inconnue.
+
+La détection des blessures s’étend aux humains adultes hors de la liste sociale. Les entités de mission, les cavaliers, les occupants de véhicules et le groupe du joueur sont exclus des réactions ajoutées. Un survivant touché à la jambe ou au pied peut tomber pendant 15 secondes. Les blessures au bras et au torse ont des durées de réaction vocale différentes. Une agonie déjà jouée par RDR2 est préservée. Le mod ne modifie ni la santé ni la durée de survie.
+
+**[Ped Damage Overhaul de HJHughJanus](https://www.nexusmods.com/reddeadredemption2/mods/184)** est facultatif. Installe-le séparément selon les consignes de son auteur. Son code et son binaire ne sont pas inclus. Au démarrage, Orange recherche les modules chargés `PedDamageOverhaul.asi` et `PDO.asi`. Lorsque le panneau affiche **PDO détecté**, Orange laisse au mod externe les chutes et les sons de blessure. Il évite aussi de forcer la fuite du blessé pendant 15 secondes après un impact détecté. Les conversations restent disponibles. Si ton exemplaire utilise un autre nom ou se charge plus tard, règle `DamageMode=2` et relance. Le message **Dégâts externes** indique le réglage manuel, sans confirmer la présence du mod tiers. La cohabitation des deux plugins doit encore être testée en jeu.
+
+## Réglages
 
 Modifie le fichier INI puis relance le jeu. Les valeurs hors plage reprennent la valeur par défaut.
 
 | Clé | Défaut | Effet |
 |---|---:|---|
-| Enabled | 1 | 0 désactive les réactions du plugin |
+| Enabled | 1 | 0 désactive les réactions et laisse le panneau d’état |
+| ShowHUD | 1 | 0 masque le panneau |
+| DamageMode | 0 | 0 détecte PDO au démarrage, 1 force les blessures internes, 2 les confie à un autre mod |
 | FollowMs | 6000 | Base de filature en ms, 3000 à 20000, modulée de ±25 % |
-| PersonalSpaceMs | 3500 | Proximité continue en ms, 2000 à 15000 |
-| ShotRadius | 30 | Portée maximale du bruit simulé en mètres, 10 à 50. Ne limite pas les événements directs de tir. |
+| PersonalSpaceMs | 3500 | Proximité à moins de 1,2 m hors conversation, 2000 à 15000 ms |
+| ShotRadius | 30 | Portée du bruit simulé en mètres, 10 à 50. Ne limite pas la détection des impacts directs. |
 | HandsUp | 1 | 0 privilégie la fuite sous la menace |
 | LegDownMs | 15000 | Durée de chute demandée en ms, 0 à 60000. 0 désactive la chute ajoutée. |
-| PainVoices | 1 | 0 coupe les sons de douleur demandés par le mod |
-| Reactions | 1 | 0 coupe les répliques contextuelles ajoutées par le mod |
+| PainVoices | 1 | 0 coupe les sons de douleur demandés par ce mod |
+| Reactions | 1 | 0 coupe les répliques contextuelles supplémentaires |
 | Conversations | 1 | 0 désactive les échanges supplémentaires entre passants |
-| ChatIntervalMs | 12000 | Intervalle minimal en ms entre deux débuts d’échange, 5000 à 60000. Un même passant attend au moins 25 s. |
-| Debug | 0 | 1 écrit les demandes dans FrontierReactions.log à côté de l’ASI, si le dossier est accessible en écriture |
-
-Pour le premier essai, mets `Debug=1`. Vérifie la ligne `Frontier Reactions 0.2 loaded`, puis cherche `look` et `back-off` après une filature. Essaie plusieurs passants en marche, hors groupe et sans activité particulière. Compare le même trajet avec `Enabled=0`. Le journal est recréé au chargement actif en mode diagnostic. Il indique les commandes demandées, sans confirmer leur exécution visuelle. Si le jeu refuse de démarrer, retire d’abord les deux fichiers du mod et vérifie la compatibilité du hook avec ta version du jeu.
-
-Au calme dans une rue de Valentine, attends un échange et vérifie les entrées `chat-start` et `chat-reply`. Une réaction à une blessure peut produire `leg-down`, `pain` ou `wounded-speech`. Une prise de parole contextuelle produit `reaction-speech`. Les demandes de chute et de lecture audio peuvent échouer selon la situation et les ressources du personnage.
+| ChatIntervalMs | 6000 | Délai minimal entre deux débuts d’échange, 4000 à 60000 ms |
+| Debug | 0 | 1 ajoute les événements au journal du plugin |
 
 ## Compilation et validation
 
-Depuis la racine des sources sous Linux, avec GCC, Zig 0.14.1 et les outils GNU binutils et zip disponibles dans le PATH, exécute les commandes suivantes.
+Depuis la racine des sources sous Linux avec GCC, Zig 0.14.1, GNU binutils, zip et unzip dans le PATH, exécute les commandes suivantes.
 
 ```sh
 tools/test.sh
@@ -74,6 +82,8 @@ tools/build.sh
 tools/package.sh
 ```
 
-La variable ZIG accepte aussi un chemin vers le binaire Zig. Le script construit la bibliothèque d’import à partir de sept noms publics de l’interface du hook. Le SDK et le runtime tiers ne sont pas redistribués. Résultat dans `build/FrontierReactions.asi`.
+La variable ZIG accepte un chemin vers le binaire Zig. La bibliothèque d’import est construite à partir de sept noms de l’interface de Script Hook. Le SDK et le runtime tiers ne sont pas redistribués. Résultat dans `build/FrontierReactions.asi`.
 
-Les tests couvrent les décisions et une simulation des appels natifs avec positions, événements et personnages fictifs. Vérifications réalisées sous Linux avec compilation croisée. **Aucun lancement dans RDR2 sur Windows**. Fluidité, délais réels, compatibilité avec les versions installées et rendu des réactions restent à valider en jeu.
+Les tests simulent les appels natifs, les positions et les événements. L’ASI compilé a aussi été chargé sous Wine avec un simulateur de Script Hook. **Aucun lancement dans RDR2 sur Windows.** L’affichage réel, le son, les chutes et les interactions avec d’autres mods restent à vérifier.
+
+Chaque version reçoit un nom de fruit, avec un numéro pour faciliter le diagnostic. Orange correspond à la 0.3. [Recherche et références techniques](docs/recherche.md).

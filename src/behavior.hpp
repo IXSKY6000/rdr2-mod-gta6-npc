@@ -37,8 +37,9 @@ struct Settings {
     Ms followMs=6000;
     Ms spaceMs=3500;
     unsigned radius=30;
+    bool enabled=true, showHUD=true, externalDamage=false, pdoLoaded=false;
     bool handsUp=true;
-    Ms legDownMs=15000, chatIntervalMs=12000;
+    Ms legDownMs=15000, chatIntervalMs=6000;
     bool painVoices=true, reactions=true, conversations=true;
 };
 struct Memory {
